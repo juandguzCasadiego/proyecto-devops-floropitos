@@ -17,9 +17,13 @@
       "portMappings": [
         { "containerPort": 5000, "protocol": "tcp" }
       ],
+      "environment": [
+        { "name": "NEW_RELIC_APP_NAME", "value": "floropitos-blacklist-fargate" }
+      ],
       "secrets": [
         { "name": "DATABASE_URL", "valueFrom": "arn:aws:ssm:us-east-1:994185520530:parameter/blacklist/DATABASE_URL" },
-        { "name": "JWT_SECRET_KEY", "valueFrom": "arn:aws:ssm:us-east-1:994185520530:parameter/blacklist/JWT_SECRET_KEY" }
+        { "name": "JWT_SECRET_KEY", "valueFrom": "arn:aws:ssm:us-east-1:994185520530:parameter/blacklist/JWT_SECRET_KEY" },
+        { "name": "NEW_RELIC_LICENSE_KEY", "valueFrom": "arn:aws:ssm:us-east-1:994185520530:parameter/blacklist/NEW_RELIC_LICENSE_KEY" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
